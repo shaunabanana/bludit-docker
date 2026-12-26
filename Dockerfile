@@ -1,9 +1,9 @@
 FROM php:8.2-fpm-alpine
 
 # Set environment variables
-ENV bludit_version=3.20.0 \
+ENV bludit_version=3.22.0 \
     bludit_content=/usr/share/nginx/html/bl-content \
-    bludit_url=https://github.com/bludit/bludit/archive/refs/tags/3.20.0.zip
+    bludit_url=https://github.com/bludit/bludit/archive/refs/tags/3.22.0.zip
 
 # Install required packages
 RUN apk add --no-cache nginx curl unzip bash
@@ -12,9 +12,10 @@ RUN apk add --no-cache nginx curl unzip bash
 RUN docker-php-ext-install opcache
 
 # Install gd PHP module
-RUN apk add --no-cache libpng-dev libjpeg-turbo-dev freetype-dev \
+RUN apk add --no-cache libpng-dev libjpeg-turbo-dev freetype-dev libzip-dev \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install gd
+    && docker-php-ext-install gd \
+    && docker-php-ext-install zip
 
 # Configure Nginx
 COPY conf/nginx.conf /etc/nginx/nginx.conf
